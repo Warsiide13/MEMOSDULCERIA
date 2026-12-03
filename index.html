@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explora las gomitas, chocolates y dulces mexicanos de Dulce Antojo.">
+  <meta name="theme-color" content="#fff9ec">
+  <title>Dulce Antojo · Dulcería</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="motion.js" defer></script>
+  <script src="tienda.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#inicio" aria-label="Dulce Antojo, inicio">
+        <span class="candy-mark" aria-hidden="true"></span>
+        <span>Dulce<br>Antojo</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#celebrar">Para celebrar</a>
+      </nav>
+      <button class="button button-small cart-trigger" id="open-cart" type="button" aria-haspopup="dialog" aria-controls="cart">
+        Carrito <span id="cart-count" class="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="spark" aria-hidden="true"></span> Dulcería</p>
+        <h1 id="hero-title">La vida sabe<br class="wide-break"> <em>más dulce.</em></h1>
+        <p class="hero-intro">Gomitas, chocolates y dulces mexicanos para consentirte, compartir o armar la bolsita de tu próxima fiesta.</p>
+        <a class="button button-primary" href="#catalogo">Explorar los dulces</a>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/bolsa-de-dulces.jpg" width="1024" height="1024" alt="Bolsa de rayas rosas rodeada de gomitas azucaradas y una paleta de espiral" fetchpriority="high">
+        <span class="spark hero-spark" aria-hidden="true"></span>
+        <span class="spark hero-spark hero-spark-small" aria-hidden="true"></span>
+      </figure>
+    </section>
+
+    <div class="checker" aria-hidden="true"></div>
+
+    <section class="catalog" id="catalogo" aria-labelledby="shop-title">
+      <div class="wrap">
+        <div class="shop-heading">
+          <h2 id="shop-title" tabindex="-1">Catálogo de productos</h2>
+          <p>Precios en pesos mexicanos (MXN).</p>
+        </div>
+        <nav class="category-shortcuts" id="category-shortcuts" aria-label="Categorías del catálogo">
+          <a class="category" href="#productos" data-search="gomita">
+            <img src="assets/gomitas.jpg" width="512" height="512" alt="" loading="lazy">
+            <span>Gomitas</span>
+          </a>
+        </nav>
+
+        <div id="productos">
+          <form class="shop-filters" id="shop-filters" role="search" aria-label="Buscar en el catálogo" hidden>
+            <label>Buscar productos
+              <input id="product-search" type="search" placeholder="Nombre, marca o código" autocomplete="off">
+            </label>
+            <label class="filter-select">Categoría
+              <select id="product-category"><option value="">Todas</option></select>
+            </label>
+            <label class="filter-select">Ordenar por
+              <select id="product-sort">
+                <option value="catalog">Orden original</option>
+                <option value="price-asc">Menor precio</option>
+                <option value="price-desc">Mayor precio</option>
+              </select>
+            </label>
+          </form>
+          <noscript><p>Activa JavaScript para consultar el catálogo y usar el carrito.</p></noscript>
+          <p class="shop-status" id="shop-status" role="status"></p>
+          <ul class="product-grid" id="product-grid" aria-label="Productos"></ul>
+          <nav class="shop-pages" id="shop-pages" aria-label="Páginas del catálogo" hidden>
+            <button class="button button-small" type="button" id="prev-page">Anterior</button>
+            <span id="page-number"></span>
+            <button class="button button-small" type="button" id="next-page">Siguiente</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="celebration" id="celebrar" aria-labelledby="celebration-title">
+      <div class="wrap">
+        <div class="celebration-card" data-reveal>
+          <div class="celebration-art" aria-hidden="true">
+            <span class="foil-candy foil-pink"></span>
+            <span class="foil-candy foil-yellow"></span>
+            <span class="spark celebration-spark"></span>
+          </div>
+          <div class="celebration-copy">
+            <h2 id="celebration-title">La bolsita de la fiesta</h2>
+            <p>Combina unas gomitas, un chocolate y un clásico de tamarindo. Una mezcla para la piñata, la mesa de dulces o el recuerdito de cumpleaños.</p>
+            <a class="button" href="#catalogo">Ver los dulces</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#inicio" aria-label="Dulce Antojo, regresar al inicio">
+        <span class="candy-mark" aria-hidden="true"></span>
+        <span>Dulce<br>Antojo</span>
+      </a>
+      <a class="back-link" href="#inicio">Volver al inicio</a>
+    </div>
+  </footer>
+
+  <dialog class="cart" id="cart" aria-labelledby="cart-title">
+    <div class="cart-heading">
+      <h2 id="cart-title">Tu carrito</h2>
+      <form method="dialog">
+        <button class="cart-close dialog-close" type="submit" aria-label="Cerrar carrito" autofocus>×</button>
+      </form>
+    </div>
+    <p class="cart-empty" id="cart-empty">Tu carrito está vacío.</p>
+    <ul class="cart-items" id="cart-items"></ul>
+    <div class="cart-summary" id="cart-summary" hidden>
+      <p><span>Total</span> <strong id="cart-total" aria-live="polite"></strong></p>
+      <form class="pickup-form" id="pickup-form" action="https://wa.me/523338140450" method="get" target="_blank" rel="noopener noreferrer">
+        <input type="hidden" name="text" id="whatsapp-message">
+        <fieldset>
+          <legend>Pedido para recolección</legend>
+          <label>Nombre para recoger el pedido
+            <input id="pickup-name" type="text" autocomplete="name" required pattern=".*\S.*">
+          </label>
+          <label>Notas (opcional)
+            <textarea id="pickup-notes" rows="2"></textarea>
+          </label>
+        </fieldset>
+        <button class="button button-primary" type="submit">Pedir por WhatsApp</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="detail-title">
+    <form class="detail-close" method="dialog">
+      <button class="dialog-close" type="submit" aria-label="Cerrar detalle" autofocus>×</button>
+    </form>
+    <div class="product-dialog-content">
+      <div class="detail-photo" id="detail-photo"></div>
+      <div class="detail-info">
+        <p class="product-category" id="detail-category"></p>
+        <h2 id="detail-title"></h2>
+        <p class="detail-price" id="detail-price"></p>
+        <dl class="detail-specs">
+          <div id="detail-presentation">
+            <dt>Presentación</dt>
+            <dd id="detail-unit"></dd>
+          </div>
+          <div id="detail-package" hidden>
+            <dt>Contenido por paquete</dt>
+            <dd id="detail-package-content"></dd>
+          </div>
+          <div id="detail-carton" hidden>
+            <dt>Contenido por cartón</dt>
+            <dd id="detail-carton-content"></dd>
+          </div>
+          <div id="detail-code" hidden>
+            <dt>Código de producto</dt>
+            <dd id="detail-sku"></dd>
+          </div>
+        </dl>
+        <button class="button button-primary detail-add" id="detail-add" type="button">Agregar al carrito</button>
+        <p id="detail-cart-status" class="visually-hidden" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+  <div class="visually-hidden" role="status" id="cart-status"></div>
+</body>
+</html>
