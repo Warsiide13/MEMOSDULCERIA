@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 300">
+  <defs>
+    <g id="calabaza">
+      <path d="M24 12c-2-4-1-9 3-12l3 3-2 10z" fill="#c1f542"/>
+      <path d="M25 14C11 5 1 15 2 30c1 15 13 23 23 18 12 5 24-3 25-18 1-15-9-25-25-16z" fill="#ff9b52" stroke="#d37535" stroke-width="2"/>
+      <path d="M17 16c-8 9-8 21 0 29m17-29c8 9 8 21 0 29" fill="none" stroke="#ac502e" stroke-width="1.8"/>
+    </g>
+    <path id="murcielago" d="M36 17c-2-8-6-10-10-14 1 9-1 12-6 11C11 12 5 6 0 2l3 21c4-4 10-3 13 3 6-5 13-2 20 8 7-10 14-13 20-8 3-6 9-7 13-3l3-21c-5 4-11 10-20 12-5 1-7-2-6-11-4 4-8 6-10 14z"/>
+    <g id="mascara" stroke="#653681" stroke-width="2.5" stroke-linejoin="round">
+      <path fill="#ecd7ff" d="M15 2C4 3 0 14 2 25c1 7 5 15 11 25 4 7 10 7 14 0 6-9 10-18 11-25C41 14 36 3 26 2z"/>
+      <path d="m8 18 8 3-1 4-8-2zm24 0-8 3 1 4 8-2z" fill="#653681"/>
+      <path d="m17 29 3 2 3-2m-10 7q7 9 14 0m-14 5 3 3m11-3-3 3" fill="none" stroke-linecap="round"/>
+      <path d="m9 12 6 1m16-1-6 1m-5-8v8" fill="none" stroke="#c1f542"/>
+    </g>
+  </defs>
+  <g opacity=".38">
+    <g transform="translate(32 31) rotate(-12 25 25)">
+      <use href="#calabaza"/><path fill="#512344" d="m12 27 8-8 2 10zm17 2 2-10 8 8zm-15 5 7 4 4-3 4 3 8-4-3 9H17z"/>
+    </g>
+    <g transform="translate(207 159) rotate(13 25 25)">
+      <use href="#calabaza"/><path d="m13 22 7 6m-7 0 7-6m11 0 7 6m-7 0 7-6m-13 9v3" stroke="#512344" stroke-width="2.7" stroke-linecap="round"/><path d="M18 37q7 5 15-1" stroke="#512344" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <use href="#murcielago" fill="#c998ff" transform="translate(137 34) rotate(12 36 18)"/>
+    <use href="#murcielago" fill="#ff7bdc" transform="translate(41 206) rotate(-9 36 18) scale(.82)"/>
+    <use href="#mascara" transform="translate(288 40) rotate(13 20 26)"/>
+    <use href="#mascara" transform="translate(122 129) rotate(-16 20 26) scale(.89)"/>
+    <use href="#murcielago" fill="#ad63e6" transform="translate(302 239) rotate(-12 36 18) scale(.68)"/>
+  </g>
+  <path d="m106 77 3 6 7 1-5 4 1 7-6-3-6 3 1-7-5-4 7-1zm165 39 3 6 7 1-5 4 1 7-6-3-6 3 1-7-5-4 7-1zm-91 128 3 6 7 1-5 4 1 7-6-3-6 3 1-7-5-4 7-1z" fill="#beee49" opacity=".52"/>
+</svg>

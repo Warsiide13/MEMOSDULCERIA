@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 288">
+  <defs>
+    <path id="corazon" d="M24 46C18 40 2 29 2 16A12 12 0 0 1 24 9a12 12 0 0 1 22 7c0 13-16 24-22 30z"/>
+    <g id="liston" fill="none" stroke="#a7446c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 23C18 12 8 2 3 8c-4 4 0 16 7 18 4 1 10 0 16-3Zm2 0C36 12 46 2 51 8c4 4 0 16-7 18-4 1-10 0-16-3Z" fill="#dd80a1"/>
+      <path d="M26 25c-2 10-9 18-17 23l11-2 3 6c6-8 8-17 7-27m0 0c3 9 8 16 15 22l-3-8 9 1C41 35 36 29 32 24" fill="#ed9ab6"/>
+      <rect x="23" y="19" width="9" height="9" rx="3" fill="#fbcedd"/>
+    </g>
+  </defs>
+  <g opacity=".34">
+    <use href="#corazon" fill="#c94774" transform="translate(34 33) rotate(-17 24 24)"/>
+    <use href="#liston" transform="translate(164 24) rotate(13 26 25)"/>
+    <use href="#corazon" fill="#dd7495" transform="translate(278 86) rotate(13 24 24) scale(.75)"/>
+    <use href="#liston" transform="translate(54 163) rotate(-16 26 25) scale(.92)"/>
+    <use href="#corazon" fill="#c94774" transform="translate(205 174) rotate(-12 24 24)"/>
+    <use href="#liston" transform="translate(303 209) rotate(13 26 25) scale(.7)"/>
+  </g>
+  <g opacity=".26" fill="#b74d80">
+    <circle cx="29" cy="129" r="3"/><circle cx="121" cy="108" r="4"/><circle cx="244" cy="66" r="3"/>
+    <circle cx="151" cy="246" r="3.5"/><circle cx="330" cy="151" r="3"/><circle cx="108" cy="257" r="2.5"/>
+  </g>
+</svg>

@@ -12,7 +12,7 @@
   });
 
   for (const section of sections) {
-    if (section.getBoundingClientRect().top < document.documentElement.clientHeight) continue;
+    if (!section.hidden && section.getBoundingClientRect().top < document.documentElement.clientHeight) continue;
     observer.observe(section);
     section.classList.add('reveal-pending');
   }

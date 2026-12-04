@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 300">
+  <defs>
+    <path id="bob" d="M9 12q3-5 9-3 4-6 9-2 6-4 10 0 7-2 11 3 9-2 11 5l-1 32-4 4-9 1v12l4 2q6 6-4 7h-8l-2-4V53h-9v16q0 4-5 4h-8q-5-4 1-8l4-1V51l-6-1-3-12-5 6-3 6q-5 1-5-4l4-8 9-9z"/>
+    <path id="patricio" d="M36 4c5 7 9 16 11 25 6 1 13 7 21 12q7 5 1 8l-20-4q1 8 4 15l5 13q1 6-7 4l-13-8q-3-2-6 0L19 77q-8 2-6-6l7-25-17 4q-7 0-3-6l21-14C24 18 30 7 36 4z"/>
+    <path id="gary" d="M9 43c4-8 9-9 17-10-5-11 1-23 11-23 12-1 19 10 17 22l9 1 4-16a5 5 0 1 1 5 0l-1 16h5l3-17a5 5 0 1 1 5 1l-2 19c12 5 6 12-4 12H13q-7 0-4-5z"/>
+    <path id="calamardo" d="M23 7c8-6 27-7 36-1 8 6 11 15 6 22-4 6-9 8-14 8h-8c-2 3-1 4 3 7 8 7 5 15-1 15-4 0-8-3-11-10l-1 16 7 0c6 0 8 6 0 9H29v6h5c5 0 5 5 0 5H19c-7-1-7-7-1-8h3v-9l-8 6c-7 4-11-2-6-6l13-11V39c-7-4-9-14-6-22 2-4 5-8 9-10z"/>
+  </defs>
+  <g opacity=".35">
+    <use href="#bob" fill="#c48025" transform="translate(27 29) rotate(-10 31 37) scale(.83)"/>
+    <use href="#patricio" fill="#c96a98" transform="translate(158 110) rotate(14 36 37) scale(.84)"/>
+    <use href="#gary" fill="#876bb1" transform="translate(25 199) rotate(-10 45 24) scale(.86)"/>
+    <use href="#calamardo" fill="#489d94" transform="translate(275 30) rotate(10 36 42) scale(.78)"/>
+    <use href="#bob" fill="#be8124" transform="translate(270 206) rotate(11 31 37) scale(.59)"/>
+  </g>
+  <g opacity=".34" stroke-linecap="round" stroke-width="3.6">
+    <path d="m128 44 5-7m-15 187 4 7m130-69 6 7m71-48 7-3m-327 43 4-7" stroke="#c56c9c"/>
+    <path d="m123 140 7 1m111-86 5-7m-72 218 2 7m57-11 8-5" stroke="#489d94"/>
+    <path d="m347 194 5-5m-203 7 7-3M220 14l1 6" stroke="#c48025"/>
+  </g>
+</svg>

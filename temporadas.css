@@ -1,0 +1,583 @@
+﻿.season-hat, .season-emblem, .product-season-decoration { display: none; }
+
+:root[data-season="navidad"] {
+  --paper: #fcf8ed;
+  --ink: #21392d;
+  --muted: #45594c;
+  --berry: #a52438;
+  --berry-deep: #821b2c;
+  --pink: #f8d9db;
+  --mint: #d8ebd8;
+  --yellow: #f7e2ad;
+  --season-tint: #e9f2e7;
+  --season-halo: #c4e2cb;
+  --season-trim: #255e45;
+  --season-mark: #255e45;
+  --season-wallpaper: url("assets/temporadas/navidad.svg");
+}
+
+:root[data-season="halloween"] {
+  --paper: #faf1ff;
+  --ink: #2f1b3c;
+  --muted: #55425e;
+  --berry: #682f77;
+  --berry-deep: #52265f;
+  --pink: #e7d3f2;
+  --mint: #dcf5a6;
+  --yellow: #ffc17a;
+  --season-tint: #eddcf5;
+  --season-halo: #dec5ec;
+  --season-trim: #593065;
+  --season-mark: #ff9a42;
+  --night-accent: #d2ff45;
+  --night-highlight: #ff7bdc;
+  --night-frame: #c998ff;
+  --night-shadow: #a051ce;
+  --night-button-hover: #e8ff9c;
+  --night-button-shadow: #8953b0;
+  --night-ink: #23132f;
+  --night-halo: #56276e;
+  --night-gradient: linear-gradient(#1a1026, #391a48);
+  --season-wallpaper: url("assets/temporadas/halloween.svg");
+}
+
+:root[data-season="muertos"] {
+  --paper: #fff6e7;
+  --ink: #381e3c;
+  --muted: #624760;
+  --berry: #77355f;
+  --berry-deep: #582447;
+  --pink: #f4d3e5;
+  --mint: #e1d9f2;
+  --yellow: #ffcc76;
+  --season-tint: #fbe2bb;
+  --season-halo: #f6c888;
+  --season-trim: #914c29;
+  --season-mark: #fff9ed;
+  --night-accent: #ffb74f;
+  --night-highlight: #ffd17a;
+  --night-frame: #e9a3cb;
+  --night-shadow: #ac536e;
+  --night-button-hover: #ffda91;
+  --night-button-shadow: #b26543;
+  --night-ink: #28152e;
+  --night-halo: #643551;
+  --night-gradient: linear-gradient(#1e1126, #411d38);
+  --season-wallpaper: url("assets/temporadas/muertos.svg");
+}
+
+:root[data-season="ninez"] {
+  --paper: #fff9e9;
+  --ink: #244049;
+  --muted: #465b61;
+  --berry: #a12757;
+  --berry-deep: #7c2044;
+  --pink: #fbcfe3;
+  --mint: #cdeee5;
+  --yellow: #ffe29b;
+  --season-tint: #e8f6ee;
+  --season-halo: #bfe9df;
+  --season-trim: #22666c;
+  --season-mark: #ea629a;
+  --season-wallpaper: url("assets/temporadas/ninez.svg");
+}
+
+:root[data-season="amor"] {
+  --paper: #fff5f4;
+  --ink: #482330;
+  --muted: #65454f;
+  --berry: #a42553;
+  --berry-deep: #7b1b3e;
+  --pink: #f8d1df;
+  --mint: #ecddf4;
+  --yellow: #f9dec1;
+  --season-tint: #fae4e9;
+  --season-halo: #f3c6d8;
+  --season-trim: #a42553;
+  --season-mark: #b52a56;
+  --season-wallpaper: url("assets/temporadas/amor.svg");
+}
+
+:root[data-season="independencia"] {
+  --paper: #fffdf4;
+  --ink: #183b2d;
+  --muted: #43594c;
+  --berry: #b52b38;
+  --berry-deep: #8c1e2b;
+  --pink: #f5d9d5;
+  --mint: #d8ead9;
+  --yellow: #f6e3a4;
+  --season-tint: #e4f0e3;
+  --season-halo: #bddbbd;
+  --season-trim: #187148;
+  --season-mark: #167648;
+  --season-wallpaper: url("assets/temporadas/independencia.svg");
+}
+
+[data-season] body {
+  --season-tile: clamp(19rem, 30vw, 26rem) auto;
+  background-image: var(--season-wallpaper);
+  background-size: var(--season-tile);
+}
+
+[data-season] .site-header { border-color: var(--season-halo); }
+
+[data-season] .hero-stage {
+  background:
+    var(--season-wallpaper) 1rem .5rem / var(--season-tile) repeat,
+    radial-gradient(ellipse at 76% 45%, var(--season-halo), transparent 59%),
+    linear-gradient(var(--season-tint), var(--paper));
+}
+
+[data-season] .hero-copy {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-season] .hero-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1.4rem -1rem;
+  background: radial-gradient(ellipse at 34% 52%, var(--paper) 4%, color-mix(in srgb, var(--paper) 76%, transparent) 45%, transparent 77%);
+  pointer-events: none;
+}
+
+[data-season] .hero h1 {
+  font-size: clamp(2.5rem, 6.1vw, 6.15rem);
+  text-wrap: balance;
+}
+
+[data-season] .hero-art {
+  border-color: var(--season-trim);
+  box-shadow: 6px 7px 0 var(--season-trim);
+}
+
+[data-season] .hero-art::after {
+  content: "";
+  position: absolute;
+  inset: .55rem;
+  border: 1px dashed #fff9e9b0;
+  border-radius: 1rem;
+  pointer-events: none;
+}
+
+[data-season] .hero-spark { display: none; }
+
+[data-season] .season-emblem {
+  position: absolute;
+  z-index: 1;
+  inset: 1.1rem auto auto -.7rem;
+  display: grid;
+  place-items: center;
+  width: clamp(4.65rem, 11vw, 8rem);
+  aspect-ratio: 1;
+  border: 2px solid var(--season-trim);
+  border-radius: 50%;
+  background: var(--season-tint);
+  box-shadow: inset 0 0 0 .28rem var(--paper), 3px 4px 0 var(--season-trim);
+  rotate: -10deg;
+  pointer-events: none;
+}
+
+[data-season] .season-mark { position: relative; display: block; width: 60%; aspect-ratio: 1; background-color: var(--season-mark); }
+[data-season] .checker { background: repeating-conic-gradient(var(--season-trim) 0% 25%, var(--season-tint) 0% 50%) 0 0 / 1.3rem 1.3rem; }
+[data-season] .shop-filters { background: var(--season-tint); }
+[data-season] .celebration-art { background: repeating-linear-gradient(-35deg, var(--season-halo) 0 1.4rem, var(--season-tint) 1.4rem 2.8rem); }
+
+[data-season="navidad"] .checker { background: repeating-linear-gradient(-45deg, var(--berry) 0 .65rem, var(--paper) .65rem 1.3rem, var(--season-trim) 1.3rem 1.95rem, var(--paper) 1.95rem 2.6rem); }
+
+[data-season="independencia"] .checker {
+  background: repeating-linear-gradient(90deg, #137448 0 1.1rem, #fffdf4 1.1rem 2.2rem, #c8373e 2.2rem 3.3rem);
+}
+[data-season="independencia"] .season-emblem {
+  background: var(--season-tint);
+}
+[data-season="independencia"] :is(.season-mark, .product-season-decoration) {
+  aspect-ratio: 7 / 4;
+  background: url("assets/temporadas/bandera-mexico.svg") center / contain no-repeat;
+}
+[data-season="independencia"] .product-season-decoration {
+  inset: .45rem .5rem auto auto;
+  width: clamp(2.25rem, 4.3vw, 3.25rem);
+  border: 1px solid #d2c8a8;
+  border-radius: .12rem;
+  box-shadow: 0 1px 3px #183b2d55;
+  rotate: 9deg;
+}
+[data-season="independencia"] .hero-stage {
+  background:
+    var(--season-wallpaper) 1rem .5rem / var(--season-tile) repeat,
+    radial-gradient(ellipse at 76% 45%, var(--season-halo), transparent 59%),
+    linear-gradient(var(--season-tint), var(--paper));
+}
+[data-season="navidad"] .season-emblem { background: #e8f1dc; }
+[data-season="navidad"] .season-mark {
+  background-image: radial-gradient(circle at 52% 32%, #f8dc85 0 5%, transparent 6%), radial-gradient(circle at 37% 60%, #f9a5a9 0 5%, transparent 6%), radial-gradient(circle at 68% 70%, #f8dc85 0 5%, transparent 6%);
+  clip-path: polygon(50% 1%, 70% 31%, 61% 31%, 81% 57%, 70% 57%, 93% 85%, 57% 85%, 57% 98%, 43% 98%, 43% 85%, 7% 85%, 30% 57%, 19% 57%, 39% 31%, 30% 31%);
+}
+
+[data-season="navidad"] .season-emblem::after {
+  content: "";
+  position: absolute;
+  inset: 12% auto auto 44%;
+  width: 13%;
+  aspect-ratio: 1;
+  background: #edbb47;
+  clip-path: polygon(50% 0, 65% 36%, 100% 50%, 65% 64%, 50% 100%, 35% 64%, 0 50%, 35% 36%);
+}
+
+.season-hat, .product-season-decoration {
+  position: absolute;
+  pointer-events: none;
+}
+
+[data-season="navidad"] :is(.season-hat, .product-season-decoration) {
+  background: radial-gradient(circle at 88% 58%, #fffdf6 0 13%, transparent 15%);
+}
+
+[data-season="navidad"] .brand-logo .season-hat {
+  inset: 1% auto auto 32%;
+  display: block;
+  width: 39%;
+  height: 28%;
+  rotate: -11deg;
+}
+
+[data-season] :is(.product-card, .detail-photo) .product-season-decoration {
+  z-index: 2;
+  display: block;
+}
+
+[data-season="navidad"] .product-season-decoration {
+  inset: .45rem .5rem auto auto;
+  width: clamp(1.95rem, 4.5vw, 3.3rem);
+  aspect-ratio: 1.38;
+  rotate: 17deg;
+}
+
+[data-season="navidad"] :is(.product-card, .detail-photo) .product-photo.has-snow::before,
+[data-season="navidad"] :is(.product-card, .detail-photo) .product-photo.has-snow::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0 auto auto 0;
+  width: clamp(3.65rem, 8vw, 6.8rem);
+  height: clamp(1.35rem, 3vw, 2.35rem);
+  mask-image:
+    radial-gradient(ellipse 61% 68% at 16% 2%, #000 98%, transparent),
+    radial-gradient(ellipse 18% 36% at 30% 60%, #000 98%, transparent),
+    radial-gradient(ellipse 20% 35% at 52% 38%, #000 98%, transparent),
+    radial-gradient(ellipse 27% 38% at 70% 8%, #000 98%, transparent);
+  pointer-events: none;
+}
+
+[data-season="navidad"] :is(.product-card, .detail-photo) .product-photo.has-snow::before {
+  translate: 0 3px;
+  background: #618ba9b8;
+}
+
+[data-season="navidad"] :is(.product-card, .detail-photo) .product-photo.has-snow::after {
+  background:
+    radial-gradient(ellipse at 25% 19%, #fff 0 18%, transparent 62%),
+    linear-gradient(171deg, #fff 20%, #eff8ff 44%, #b6d6ec 72%, #82aec9 100%);
+}
+
+[data-season="navidad"] :is(.season-hat, .product-season-decoration)::before,
+[data-season="navidad"] :is(.season-hat, .product-season-decoration)::after { content: ""; position: absolute; }
+[data-season="navidad"] :is(.season-hat, .product-season-decoration)::before {
+  inset: 0 9% 14% 0;
+  border-radius: 70% 45% 20% 10%;
+  background: linear-gradient(140deg, #ec535c 6%, #b42039 60%, #851629);
+  clip-path: polygon(0 100%, 10% 57%, 29% 17%, 54% 0, 78% 10%, 94% 31%, 100% 64%, 82% 49%, 72% 42%, 73% 100%);
+}
+[data-season="navidad"] :is(.season-hat, .product-season-decoration)::after {
+  inset: 72% 25% 0 -2%;
+  border-radius: 999px;
+  background: #fffdf6;
+  box-shadow: inset 0 -1px #d7ddd4, 0 1px 1px #2a202458;
+}
+
+[data-season="halloween"] :is(.season-mark, .product-season-decoration) {
+  aspect-ratio: 1.2;
+  border-radius: 42% 45% 40% 45%;
+  background-color: var(--season-mark);
+  background-image: radial-gradient(circle at 31% 40%, var(--ink) 0 8%, transparent 9%), radial-gradient(circle at 67% 40%, var(--ink) 0 8%, transparent 9%), linear-gradient(90deg, #c9561c, transparent 25% 75%, #c9561c);
+}
+[data-season="halloween"] .product-season-decoration {
+  inset: .85rem .65rem auto auto;
+  width: clamp(1.85rem, 4.2vw, 2.8rem);
+  box-shadow: 1px 2px 0 #e1f6ad;
+  rotate: 11deg;
+}
+:is([data-season="halloween"], [data-season="muertos"]) .hero-stage {
+  color: #fbf1ff;
+  background:
+    var(--season-wallpaper) 1rem .5rem / var(--season-tile) repeat,
+    radial-gradient(ellipse at 78% 46%, var(--night-halo), transparent 61%),
+    var(--night-gradient);
+}
+:is([data-season="halloween"], [data-season="muertos"]) .hero-copy::before {
+  background: radial-gradient(ellipse at 34% 52%, var(--night-ink) 4%, color-mix(in srgb, var(--night-ink) 73%, transparent) 45%, transparent 77%);
+}
+:is([data-season="halloween"], [data-season="muertos"]) .hero-intro { color: #f0dff7; }
+:is([data-season="halloween"], [data-season="muertos"]) .hero h1 em { color: var(--night-highlight); }
+:is([data-season="halloween"], [data-season="muertos"]) .eyebrow { color: var(--night-accent); }
+:is([data-season="halloween"], [data-season="muertos"]) .hero-stage :focus-visible { outline-color: var(--night-frame); }
+:is([data-season="halloween"], [data-season="muertos"]) .hero .button-primary {
+  border-color: var(--night-accent);
+  background: var(--night-accent);
+  color: var(--night-ink);
+  box-shadow: 3px 4px 0 var(--night-button-shadow);
+}
+:is([data-season="halloween"], [data-season="muertos"]) .hero .button-primary:hover { background: var(--night-button-hover); }
+:is([data-season="halloween"], [data-season="muertos"]) .hero .button-primary:active { box-shadow: none; }
+:is([data-season="halloween"], [data-season="muertos"]) .hero-art {
+  border-color: var(--night-frame);
+  box-shadow: 5px 6px 0 var(--night-shadow);
+}
+[data-season="halloween"] .checker {
+  background: repeating-linear-gradient(125deg, var(--season-trim) 0 1rem, var(--night-accent) 1rem 1.25rem, var(--season-trim) 1.25rem 2rem, var(--yellow) 2rem 2.25rem);
+}
+[data-season="halloween"] .season-emblem { background: var(--night-accent); box-shadow: inset 0 0 0 .28rem var(--paper), 3px 4px 0 var(--night-shadow); }
+[data-season="halloween"] :is(.season-mark, .product-season-decoration)::before { content: ""; position: absolute; inset: -15% 39% auto 45%; height: 24%; border-radius: .25rem; background: #4f7737; rotate: 16deg; }
+[data-season="halloween"] :is(.season-mark, .product-season-decoration)::after { content: ""; position: absolute; inset: 56% 27% 17%; border-radius: 0 0 1.25rem 1.25rem; background: var(--ink); clip-path: polygon(0 8%, 28% 32%, 32% 0, 47% 0, 52% 36%, 100% 8%, 90% 98%, 10% 98%); }
+[data-season="halloween"] .product-season-decoration::after {
+  inset: 53% 20% 14%;
+  clip-path: polygon(0 4%, 20% 18%, 20% 43%, 34% 43%, 34% 24%, 66% 24%, 66% 43%, 80% 43%, 80% 18%, 100% 4%, 89% 79%, 62% 96%, 58% 73%, 43% 73%, 38% 97%, 12% 79%);
+}
+
+[data-season="muertos"] .checker { background: repeating-conic-gradient(var(--night-ink) 0% 25%, var(--night-accent) 0% 50%) 0 0 / 1.3rem 1.3rem; }
+[data-season="muertos"] .season-emblem { background: var(--night-accent); box-shadow: inset 0 0 0 .28rem var(--paper), 3px 4px 0 var(--night-shadow); }
+[data-season="muertos"] :is(.season-mark, .product-season-decoration) {
+  aspect-ratio: 1.16;
+  border: 2px solid var(--ink);
+  border-radius: 50% 50% 40% 40%;
+  background-color: var(--season-mark);
+  background-image: radial-gradient(circle at 33% 53%, var(--ink) 0 9%, #b43d77 10% 15%, transparent 16%), radial-gradient(circle at 67% 53%, var(--ink) 0 9%, #b43d77 10% 15%, transparent 16%), radial-gradient(circle at 50% 25%, #df881e 0 9%, transparent 10%);
+}
+[data-season="muertos"] .season-mark { width: 53%; }
+[data-season="muertos"] .product-season-decoration {
+  inset: .55rem .65rem auto auto;
+  width: clamp(1.85rem, 4vw, 2.75rem);
+  rotate: -12deg;
+  filter: drop-shadow(1px 2px 0 var(--yellow));
+  background-image:
+    radial-gradient(circle at 33% 53%, var(--ink) 0 8%, #b43d77 9% 15%, transparent 16%),
+    radial-gradient(circle at 67% 53%, var(--ink) 0 8%, #b43d77 9% 15%, transparent 16%),
+    radial-gradient(circle at 50% 22%, #f5ae42 0 8%, transparent 9%),
+    radial-gradient(circle at 38% 23%, #df881e 0 6%, transparent 7%),
+    radial-gradient(circle at 62% 23%, #df881e 0 6%, transparent 7%),
+    radial-gradient(circle at 23% 75%, #278a78 0 4%, transparent 5%),
+    radial-gradient(circle at 77% 75%, #278a78 0 4%, transparent 5%);
+}
+[data-season="muertos"] :is(.season-mark, .product-season-decoration)::before { content: ""; position: absolute; inset: 65% 44% 15%; background: var(--ink); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+[data-season="muertos"] :is(.season-mark, .product-season-decoration)::after { content: ""; position: absolute; inset: 88% 23% auto; height: 34%; border: 2px solid var(--ink); border-top: 0; border-radius: 0 0 .3rem .3rem; background: repeating-linear-gradient(90deg, transparent 0 27%, var(--ink) 27% 33%, transparent 33%) var(--season-mark); }
+
+[data-season="ninez"] .season-mark {
+  background: repeating-linear-gradient(-20deg, #ed5391 0 15%, #ffbb46 15% 31%, #33a998 31% 47%, #ee78b4 47% 63%);
+  clip-path: polygon(50% 0, 64% 33%, 100% 38%, 73% 63%, 80% 100%, 50% 83%, 20% 100%, 27% 63%, 0 38%, 36% 33%);
+}
+[data-season="ninez"] .season-emblem::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at 18% 30%, #f0a026 0 3%, transparent 4%), radial-gradient(circle at 80% 76%, #33a998 0 3%, transparent 4%), radial-gradient(circle at 79% 23%, #a12757 0 2.5%, transparent 3.5%); }
+
+[data-season="ninez"] .product-season-decoration {
+  inset: .85rem .75rem auto auto;
+  width: clamp(1.5rem, 3.4vw, 2.25rem);
+  aspect-ratio: 1;
+  border: 1px solid #a76045;
+  border-radius: 50%;
+  background: #f3b991;
+  box-shadow: inset -2px -2px #e89d78, 1px 2px 0 var(--yellow);
+  rotate: -10deg;
+}
+[data-season="ninez"] .product-season-decoration::before,
+[data-season="ninez"] .product-season-decoration::after { content: ""; position: absolute; }
+[data-season="ninez"] .product-season-decoration::before {
+  inset: -20% 1% 58% -6%;
+  border: 1px solid var(--season-trim);
+  border-radius: 62% 62% 18% 16%;
+  background: linear-gradient(105deg, #389e8d 0 58%, #68c1ab 59%);
+}
+[data-season="ninez"] .product-season-decoration::after {
+  inset: 22% -17% 56% 30%;
+  border: 1px solid var(--season-trim);
+  border-radius: 20% 60% 65% 30%;
+  background: var(--season-trim);
+}
+
+[data-season="amor"] .season-mark { width: 35%; rotate: -45deg; }
+[data-season="amor"] .product-season-decoration {
+  inset: .95rem 1rem auto auto;
+  width: clamp(1rem, 2.5vw, 1.6rem);
+  aspect-ratio: 1;
+  rotate: -34deg;
+  background: var(--season-mark);
+  filter: drop-shadow(1px 2px 0 var(--pink));
+}
+[data-season="amor"] :is(.season-mark, .product-season-decoration)::before,
+[data-season="amor"] :is(.season-mark, .product-season-decoration)::after { content: ""; position: absolute; background: inherit; }
+[data-season="amor"] :is(.season-mark, .product-season-decoration)::before { inset: -46% 0 72%; border-radius: 50% 50% 0 0; }
+[data-season="amor"] :is(.season-mark, .product-season-decoration)::after { inset: 0 -46% 0 72%; border-radius: 0 50% 50% 0; }
+
+.season-effects { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+.season-effects[data-effect="snow"] i { position: absolute; inset: -.65rem auto auto var(--flake-x); height: calc(100% + 1.3rem); }
+.season-effects[data-effect="snow"] i::before {
+  content: "";
+  position: absolute;
+  width: var(--flake-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fffdf9;
+  box-shadow: 0 0 .24rem #526b7a85;
+}
+.season-effects[data-effect="snow"] i:nth-child(4n)::before { border-radius: 0; scale: 1.35; filter: drop-shadow(0 0 1px #637e88); clip-path: polygon(44% 0, 56% 0, 56% 43%, 100% 43%, 100% 57%, 56% 57%, 56% 100%, 44% 100%, 44% 57%, 0 57%, 0 43%, 44% 43%); }
+.season-sleigh {
+  position: absolute;
+  top: clamp(5rem, 15vh, 10rem);
+  left: 0;
+  width: clamp(10.5rem, 28vw, 23rem);
+  aspect-ratio: 412 / 96;
+  background: url("assets/temporadas/trineo.svg") center / contain no-repeat;
+  opacity: 0;
+}
+.season-effects-button { position: absolute; z-index: 3; inset: auto .9rem .9rem auto; background: var(--paper); }
+[data-season="halloween"] .season-effects-button { color: var(--night-ink); }
+
+.season-effects[data-effect="bats"]::before,
+.season-effects[data-effect="bats"]::after {
+  content: "";
+  position: absolute;
+  inset: auto -12% -5%;
+  height: clamp(8rem, 26vh, 18rem);
+}
+.season-effects[data-effect="bats"]::before {
+  background:
+    radial-gradient(ellipse at 24% 87%, #d8c5f8a0, transparent 58%),
+    radial-gradient(ellipse at 78% 98%, #b197db8c, transparent 62%);
+}
+.season-effects[data-effect="bats"]::after {
+  background:
+    radial-gradient(ellipse at 70% 83%, #e4d7fa75, transparent 54%),
+    radial-gradient(ellipse at 18% 100%, #997ec84f, transparent 60%);
+}
+
+.season-effects[data-effect="bats"] i {
+  position: absolute;
+  z-index: 1;
+  inset: var(--bat-y) auto auto -4.5rem;
+  width: var(--bat-size);
+  aspect-ratio: 2.15;
+  opacity: .65;
+  filter: drop-shadow(0 0 3px #7f49a6);
+}
+.season-effects[data-effect="bats"] i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--night-frame);
+  clip-path: polygon(50% 39%, 37% 8%, 28% 32%, 18% 23%, 0 0, 6% 60%, 15% 49%, 24% 53%, 29% 70%, 40% 62%, 50% 100%, 60% 62%, 71% 70%, 76% 53%, 85% 49%, 94% 60%, 100% 0, 82% 23%, 72% 32%, 63% 8%);
+}
+
+.season-firework {
+  position: absolute;
+  inset: var(--burst-y) auto auto var(--burst-x);
+  --burst-radius: clamp(3.5rem, 13vw, 10rem);
+}
+.season-firework i, .season-firework::before {
+  position: absolute;
+  inset: 0 auto auto 0;
+  border-radius: 999px;
+  opacity: 0;
+}
+.season-firework::before {
+  content: "";
+  width: 3px;
+  height: 1.5rem;
+  background: linear-gradient(#c84a32, #ffe2a0, transparent);
+}
+.season-firework i {
+  width: clamp(.3rem, .6vw, .55rem);
+  height: .2rem;
+  background: currentColor;
+  box-shadow: 0 0 .3rem currentColor, 0 0 0 1px #69442b50;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .season-effects[data-effect="snow"] i { animation: snow-fall var(--flake-time) var(--flake-delay) linear infinite; }
+  .season-sleigh { animation: sleigh-pass 32s 7s linear infinite both; }
+  .season-effects[data-effect="bats"] i { animation: bat-glide var(--bat-time) var(--bat-delay) ease-in-out infinite alternate; }
+  .season-effects[data-effect="bats"] i:nth-child(even) { animation-direction: alternate-reverse; }
+  .season-effects[data-effect="bats"] i::before { animation: bat-wings 780ms ease-in-out infinite alternate; }
+  .season-effects[data-effect="bats"]::before { animation: fog-drift 23s -8s ease-in-out infinite alternate; }
+  .season-effects[data-effect="bats"]::after { animation: fog-drift 31s -17s ease-in-out infinite alternate-reverse; }
+  .season-firework::before { animation: firework-rise 12s var(--burst-delay) linear infinite; }
+  .season-firework i { animation: firework-burst 12s var(--burst-delay) linear infinite; }
+  .season-effects.is-paused::before, .season-effects.is-paused::after,
+  .season-effects.is-paused i, .season-effects.is-paused i::before,
+  .season-effects.is-paused .season-firework::before,
+  .season-effects.is-paused .season-sleigh { animation-play-state: paused; }
+}
+
+@keyframes firework-rise {
+  0% { transform: translateY(12vh); opacity: 0; }
+  1.5% { opacity: .8; }
+  5% { transform: translateY(0); opacity: .65; }
+  6%, 100% { opacity: 0; }
+}
+
+@keyframes firework-burst {
+  0%, 5% { transform: rotate(var(--spark-angle)) translateX(0); opacity: 0; }
+  7% { opacity: .92; }
+  17% {
+    transform: rotate(var(--spark-angle))
+      translateX(calc(var(--burst-radius) * var(--spark-distance))) scale(.8);
+    opacity: .65;
+  }
+  23%, 100% {
+    transform: translateY(.9rem) rotate(var(--spark-angle))
+      translateX(calc(var(--burst-radius) * var(--spark-distance))) scale(.5);
+    opacity: 0;
+  }
+}
+
+@keyframes snow-fall {
+  from { transform: translate3d(-.65rem, 0, 0); opacity: .45; }
+  48% { opacity: .94; }
+  to { transform: translate3d(1.6rem, 100%, 0); opacity: .32; }
+}
+
+@keyframes sleigh-pass {
+  0% { transform: translate3d(-110%, 1.5rem, 0) rotate(-8deg); opacity: .86; }
+  8% { transform: translate3d(calc(50vw - 50%), -.75rem, 0) rotate(-3deg); opacity: .86; }
+  16% { transform: translate3d(calc(100vw + 1rem), -.25rem, 0) rotate(4deg); opacity: .86; }
+  17%, 100% { transform: translate3d(calc(100vw + 1rem), -.25rem, 0) rotate(4deg); opacity: 0; }
+}
+
+@keyframes bat-glide {
+  from { transform: translate3d(0, 1rem, 0) rotate(-12deg); }
+  25% { transform: translate3d(28vw, -1.6rem, 0) rotate(8deg); }
+  52% { transform: translate3d(57vw, 1.25rem, 0) rotate(-6deg); }
+  78% { transform: translate3d(82vw, -2rem, 0) rotate(10deg); }
+  to { transform: translate3d(calc(100vw + 5rem), .5rem, 0) rotate(-8deg); }
+}
+
+@keyframes bat-wings {
+  from { scale: 1 .66; }
+  to { scale: 1 1; }
+}
+
+@keyframes fog-drift {
+  from { transform: translate3d(-6vw, .35rem, 0); opacity: .23; }
+  to { transform: translate3d(6vw, -.7rem, 0); opacity: .56; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-effects, .season-effects-button { display: none; }
+}
+
+@media (max-width: 43rem) {
+  [data-season] .hero h1 { font-size: clamp(2.65rem, 9vw, 4.8rem); }
+  [data-season] .hero-art { box-shadow: 4px 5px 0 var(--season-trim); }
+  [data-season] .season-emblem { inset: .7rem auto auto -.35rem; }
+}
+

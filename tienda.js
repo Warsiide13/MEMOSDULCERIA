@@ -3,6 +3,7 @@
   const pageSize = 24;
   const storageKey = 'dulce-antojo-carrito';
   const number = new Intl.NumberFormat('es-MX');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const normalize = (text) => text.toLowerCase().normalize('NFD').replace(/[\p{M}'’]/gu, '');
   const virgoPhotos = 'https://sdvirgo.com/img/productos/';
   const categoryPhotos = new Map([
@@ -18,6 +19,25 @@
     ['Paletas', `${virgoPhotos}1964.jpg`],
     ['Pulpa', `${virgoPhotos}1164.jpg`],
   ]);
+  const recommendedSkus = ['1164', '562', '553', '1038'];
+  const galleries = window.fotosProductos || {};
+  const photoNames = new Map([
+    // Pulparindo y Mazapán: galería de la tienda oficial de Dulces de la Rosa.
+    ['562', 'pulparindo'],
+    ['553', 'mazapan'],
+    // Pelón Mini 18 pzas. y Ferrero T16: imágenes de sus fichas en Walmart México.
+    ['1164', 'pelon-mini'],
+    ['1038', 'ferrero-t16'],
+  ]);
+  const photoViews = [
+    ['frente', 'Frente'],
+    ['etiqueta', 'Etiqueta'],
+    ['contenido', 'Contenido'],
+  ];
+  const occasionSkus = new Map([
+    ['pinata', new Set(['6550', '1164', '562', '841', '2040', '62', '97', '119', '9477', '9347', '475', '1144'])],
+    ['mesa', new Set(['1038', '553', '562', '1453', '1464', '3300', '3301', '3738', '4090', '10044', '5143', '1384'])],
+  ]);
 
   const filters = byId('shop-filters');
   const categoryShortcuts = byId('category-shortcuts');
@@ -25,20 +45,32 @@
   const category = byId('product-category');
   const status = byId('shop-status');
   const grid = byId('product-grid');
+  const recommendedGrid = byId('recommended-grid');
+  const occasionFilters = byId('occasion-filters');
+  const occasionButtons = occasionFilters.querySelectorAll('button');
   const pagination = byId('shop-pages');
   const previous = byId('prev-page');
   const next = byId('next-page');
   const cart = byId('cart');
   const cartItems = byId('cart-items');
+  const cartCount = byId('cart-count');
   const openCart = byId('open-cart');
   const pickupForm = byId('pickup-form');
   const productDialog = byId('product-dialog');
   const detailAdd = byId('detail-add');
+  const detailPhoto = byId('detail-photo');
+  const detailGallery = byId('detail-gallery');
+  const photoDialog = byId('photo-dialog');
+  const photoViewport = byId('photo-viewport');
+  const photoZoom = byId('photo-zoom');
+  const zoomedPhoto = byId('zoomed-photo');
 
   let products = [];
   let productsById = new Map();
   let quantities = new Map();
   let page = 1;
+  let occasion = '';
+  let cartCountAnimation;
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -47,23 +79,47 @@
     return node;
   }
 
-  function imageFor(product) {
+  function imageFor(product, detailView = false, photo) {
     const frame = element('div', 'product-photo');
+    if (Number(product.id) % 4 === 2) frame.classList.add('has-snow');
     const missing = element('span', 'photo-placeholder', 'Sin foto');
-    missing.hidden = Boolean(product.image);
+    const source = photo?.src || product.image;
+    missing.hidden = Boolean(source);
     frame.append(missing);
-    if (product.image) {
+    if (source) {
       const image = document.createElement('img');
-      image.alt = '';
-      image.loading = 'lazy';
+      image.alt = detailView ? (photo ? `${product.name} · ${photo.label}` : product.name) : '';
+      if (!detailView) image.loading = 'lazy';
       image.decoding = 'async';
+      let fallback = detailView && photo && photo === product.photos[0] && product.image !== source ? product.image : null;
       image.addEventListener('error', () => {
+        if (fallback) {
+          image.src = fallback;
+          fallback = null;
+          return;
+        }
         image.remove();
         missing.hidden = false;
-      }, { once: true });
-      image.src = product.image;
+      });
+      if (detailView) {
+        const openPhoto = element('button', 'detail-photo-trigger');
+        openPhoto.append(element('span', '', 'Ampliar foto'));
+        openPhoto.type = 'button';
+        openPhoto.hidden = true;
+        openPhoto.setAttribute('aria-haspopup', 'dialog');
+        openPhoto.setAttribute('aria-controls', 'photo-dialog');
+        openPhoto.addEventListener('click', () => openProductPhoto(product, image));
+        image.addEventListener('load', () => {
+          openPhoto.hidden = false;
+        }, { once: true });
+        frame.append(openPhoto);
+      }
+      image.src = source;
       frame.append(image);
     }
+    const decoration = element('span', 'product-season-decoration');
+    decoration.setAttribute('aria-hidden', 'true');
+    frame.append(decoration);
     return frame;
   }
 
@@ -74,7 +130,11 @@
     button.setAttribute('aria-label', `${label}: ${product.name}${count}`);
   }
 
-  function productCard(product) {
+  function formatGrams(value, approximate = false) {
+    return value > 0 ? `${number.format(value)} g${approximate ? ' aprox.' : ''}` : '';
+  }
+
+  function productCard(product, showCarton = false) {
     const card = element('li', 'product-card');
     const info = element('div', 'product-info');
     const detail = element('div', 'product-detail');
@@ -87,9 +147,17 @@
     open.setAttribute('aria-controls', 'product-dialog');
     name.append(open);
     detail.append(name);
+    const pieces = product.piecesPerPackage;
+    const measurements = [
+      pieces > 0 ? `${number.format(pieces)} ${pieces === 1 ? 'pieza' : 'piezas'}` : '',
+      formatGrams(product.netWeightGrams, product.weightApproximate),
+      product.netVolumeMl > 0 ? `${number.format(product.netVolumeMl)} ml` : '',
+    ].filter(Boolean);
+    if (measurements.length) detail.append(element('p', 'product-measurements', measurements.join(' · ')));
 
     const purchase = element('div', 'product-purchase');
-    if (product.unit) purchase.append(element('p', 'product-unit', product.unit));
+    const unit = showCarton ? `${number.format(product.cartonContent)} paquetes por cartón` : product.unit;
+    if (unit) purchase.append(element('p', 'product-unit', unit));
     const add = element('button', 'button button-small add-product');
     add.type = 'button';
     add.dataset.product = product.id;
@@ -98,6 +166,72 @@
     info.append(detail, purchase);
     card.append(imageFor(product), info);
     return card;
+  }
+
+  function setupRecommendedCarousel() {
+    const section = byId('recommended');
+    const controls = byId('recommended-controls');
+    const play = byId('recommended-play');
+    const hover = window.matchMedia('(hover: hover)');
+    const cards = [...recommendedGrid.children];
+    let playing = !reducedMotion.matches;
+    let timer;
+    let transition;
+
+    function move(direction) {
+      const max = recommendedGrid.scrollWidth - recommendedGrid.clientWidth;
+      const current = recommendedGrid.scrollLeft;
+      const start = cards[0].offsetLeft;
+      const positions = cards.map((card) => Math.min(card.offsetLeft - start, max));
+      const next = direction > 0
+        ? positions.find((position) => position > current + 2) ?? 0
+        : positions.findLast((position) => position < current - 2) ?? max;
+      recommendedGrid.scrollTo({ left: next, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      transition?.cancel();
+      if (!reducedMotion.matches) {
+        transition = recommendedGrid.animate([
+          { opacity: 1 },
+          { opacity: .65, offset: .22 },
+          { opacity: 1 },
+        ], { duration: 520, easing: 'ease-out' });
+      }
+    }
+
+    function restartTimer() {
+      window.clearInterval(timer);
+      if (!playing || controls.hidden) return;
+      timer = window.setInterval(() => {
+        const { top, bottom } = recommendedGrid.getBoundingClientRect();
+        if (document.hidden || top >= window.innerHeight || bottom <= 0 || productDialog.open || cart.open) return;
+        if ((hover.matches && section.matches(':hover')) || recommendedGrid.contains(document.activeElement)) return;
+        move(1);
+      }, 4500);
+    }
+
+    function setPlaying(value) {
+      playing = value;
+      play.textContent = playing ? 'Pausar' : 'Reproducir';
+      restartTimer();
+    }
+
+    function updateControls() {
+      const hidden = recommendedGrid.scrollWidth - recommendedGrid.clientWidth < 2;
+      if (hidden === controls.hidden) return;
+      controls.hidden = hidden;
+      restartTimer();
+    }
+
+    byId('recommended-prev').addEventListener('click', () => { move(-1); restartTimer(); });
+    byId('recommended-next').addEventListener('click', () => { move(1); restartTimer(); });
+    play.addEventListener('click', () => setPlaying(!playing));
+    recommendedGrid.addEventListener('pointerdown', restartTimer);
+    reducedMotion.addEventListener('change', (event) => {
+      if (event.matches) transition?.cancel();
+      setPlaying(!event.matches);
+    });
+    setPlaying(playing);
+    updateControls();
+    new ResizeObserver(updateControls).observe(recommendedGrid);
   }
 
   function categoryShortcut(label) {
@@ -118,17 +252,66 @@
 
   function openProductDetail(id) {
     const product = productsById.get(id);
-    byId('detail-photo').replaceChildren(imageFor(product));
+    renderDetailGallery(product);
     byId('detail-category').textContent = product.category;
     byId('detail-title').textContent = product.name;
     setDetailValue('detail-presentation', 'detail-unit', product.unit);
-    setDetailValue('detail-package', 'detail-package-content', product.packageContent > 0 ? number.format(product.packageContent) : '');
+    const hasMeasurements = product.piecesPerPackage || product.netWeightGrams || product.gramsPerPiece || product.declaredWeightGrams || product.netVolumeMl;
+    setDetailValue('detail-package', 'detail-package-content', !hasMeasurements && product.packageContent > 0 ? number.format(product.packageContent) : '');
+    setDetailValue('detail-pieces', 'detail-piece-count', product.piecesPerPackage > 0 ? number.format(product.piecesPerPackage) : '');
+    setDetailValue('detail-net-weight', 'detail-weight-grams', formatGrams(product.netWeightGrams, product.weightApproximate));
+    setDetailValue('detail-piece-weight', 'detail-piece-grams', formatGrams(product.gramsPerPiece, product.weightApproximate));
+    setDetailValue('detail-declared-weight', 'detail-declared-grams', formatGrams(product.declaredWeightGrams, product.weightApproximate));
+    setDetailValue('detail-volume', 'detail-volume-ml', product.netVolumeMl > 0 ? `${number.format(product.netVolumeMl)} ml` : '');
     setDetailValue('detail-carton', 'detail-carton-content', product.cartonContent > 0 ? number.format(product.cartonContent) : '');
     setDetailValue('detail-code', 'detail-sku', product.sku);
     byId('detail-cart-status').textContent = '';
     detailAdd.dataset.product = id;
     labelAddButton(detailAdd, product, 'Agregar al carrito');
     productDialog.showModal();
+  }
+
+  function renderDetailGallery(product) {
+    const photos = product.photos;
+    detailPhoto.replaceChildren(imageFor(product, true, photos[0]));
+    detailGallery.hidden = photos.length < 2;
+    detailGallery.replaceChildren(...photos.map((photo, index) => {
+      const button = element('button', 'detail-thumbnail');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', String(index === 0));
+      button.setAttribute('aria-controls', 'detail-photo');
+      const thumbnail = document.createElement('img');
+      thumbnail.alt = '';
+      thumbnail.decoding = 'async';
+      thumbnail.addEventListener('error', () => { thumbnail.hidden = true; }, { once: true });
+      thumbnail.src = photo.thumb || photo.src;
+      button.append(thumbnail, element('span', '', photo.label));
+      button.addEventListener('click', () => {
+        const previous = detailGallery.querySelector('[aria-pressed="true"]');
+        if (previous === button) return;
+        previous.setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-pressed', 'true');
+        detailPhoto.replaceChildren(imageFor(product, true, photo));
+      });
+      return button;
+    }));
+  }
+
+  function openProductPhoto(product, image) {
+    byId('photo-title').textContent = product.name;
+    zoomedPhoto.alt = image.alt;
+    zoomedPhoto.src = image.currentSrc || image.src;
+    setPhotoZoom(false);
+    photoDialog.showModal();
+  }
+
+  function setPhotoZoom(zoomed) {
+    photoViewport.classList.toggle('is-zoomed', zoomed);
+    photoZoom.textContent = zoomed ? 'Alejar' : 'Acercar 2×';
+    if (zoomed) {
+      photoViewport.scrollLeft = (photoViewport.scrollWidth - photoViewport.clientWidth) / 2;
+      photoViewport.scrollTop = (photoViewport.scrollHeight - photoViewport.clientHeight) / 2;
+    }
   }
 
   function setDetailValue(row, value, text) {
@@ -139,15 +322,19 @@
   function renderCatalog() {
     const query = normalize(search.value).trim();
     const words = query.split(/\s+/).filter(Boolean);
+    const selectedSkus = occasionSkus.get(occasion);
+    const showCarton = occasion === 'caja';
     const matches = products.filter((product) => (
       (!category.value || product.category === category.value) &&
+      (!selectedSkus || selectedSkus.has(product.sku)) &&
+      (!showCarton || product.cartonContent > 1) &&
       words.every((word) => product.searchText.includes(word))
     ));
     if (query) matches.sort((a, b) => Number(normalize(b.sku) === query) - Number(normalize(a.sku) === query));
     const pageCount = Math.ceil(matches.length / pageSize);
     const start = (page - 1) * pageSize;
     const end = Math.min(start + pageSize, matches.length);
-    grid.replaceChildren(...matches.slice(start, end).map(productCard));
+    grid.replaceChildren(...matches.slice(start, end).map((product) => productCard(product, showCarton)));
     status.textContent = matches.length
       ? `Mostrando ${number.format(start + 1)}–${number.format(end)} de ${number.format(matches.length)} productos`
       : 'No encontramos productos con esos filtros.';
@@ -198,9 +385,19 @@
 
   function renderCart() {
     const count = [...quantities.values()].reduce((sum, quantity) => sum + quantity, 0);
-    byId('cart-count').textContent = count;
+    if (cartCount.textContent !== String(count)) {
+      cartCount.textContent = count;
+      cartCountAnimation?.cancel();
+      if (!reducedMotion.matches) {
+        cartCountAnimation = cartCount.animate([
+          { scale: 1 },
+          { scale: 1.28, offset: .4 },
+          { scale: 1 },
+        ], { duration: 320, easing: 'ease-out' });
+      }
+    }
     openCart.setAttribute('aria-label', `Carrito, ${count} ${count === 1 ? 'producto' : 'productos'}`);
-    for (const button of grid.querySelectorAll('button[data-product]')) {
+    for (const button of document.querySelectorAll('.product-grid button[data-product]')) {
       labelAddButton(button, productsById.get(button.dataset.product));
     }
     if (productDialog.open) {
@@ -243,6 +440,14 @@
     renderCatalog();
   }
 
+  function selectOccasion(value) {
+    occasion = value;
+    for (const button of occasionButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.occasion === occasion));
+    }
+    resetPage();
+  }
+
   function changePage(direction) {
     page += direction;
     renderCatalog();
@@ -279,16 +484,26 @@
   category.addEventListener('change', resetPage);
   previous.addEventListener('click', () => changePage(-1));
   next.addEventListener('click', () => changePage(1));
-  grid.addEventListener('click', (event) => {
+  function handleProductClick(event) {
     const add = event.target.closest('button[data-product]');
     if (add) changeCart(add.dataset.product, '1');
     const detail = event.target.closest('button[data-detail]');
     if (detail) openProductDetail(detail.dataset.detail);
+  }
+  grid.addEventListener('click', handleProductClick);
+  recommendedGrid.addEventListener('click', handleProductClick);
+  occasionFilters.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-occasion]');
+    if (button) selectOccasion(button.dataset.occasion);
   });
   detailAdd.addEventListener('click', () => {
     const id = detailAdd.dataset.product;
     changeCart(id, '1');
     byId('detail-cart-status').textContent = `Cantidad en el carrito: ${quantities.get(id)}.`;
+  });
+  photoZoom.addEventListener('click', () => setPhotoZoom(!photoViewport.classList.contains('is-zoomed')));
+  photoDialog.addEventListener('close', () => {
+    if (productDialog.open) productDialog.querySelector('.detail-photo-trigger')?.focus();
   });
 
   categoryShortcuts.addEventListener('click', (event) => {
@@ -296,7 +511,7 @@
     if (!link || !products.length) return;
     search.value = link.dataset.search || '';
     category.value = link.dataset.category || '';
-    resetPage();
+    selectOccasion('');
   });
   window.addEventListener('storage', (event) => {
     if ((event.key === storageKey || event.key === null) && products.length) {
@@ -326,18 +541,34 @@
     status.textContent = 'Cargando productos…';
     try {
       const data = await readCatalogData();
-      products = data.filter((product) => product.available === true).map((product) => ({
-        ...product,
-        id: String(product.id),
-        sku: String(product.sku ?? ''),
-        searchText: normalize(`${product.name} ${product.category} ${product.brand ?? ''} ${product.sku ?? ''}`),
-      }));
+      products = data.filter((product) => product.available === true).map((product) => {
+        const sku = String(product.sku ?? '');
+        const photoName = photoNames.get(sku);
+        const localPhotos = photoName ? photoViews.map(([view, label]) => ({
+          src: `assets/productos/${photoName}-${view}.jpg`,
+          label,
+        })) : [];
+        return {
+          ...product,
+          id: String(product.id),
+          sku,
+          image: localPhotos[0]?.src || product.image,
+          photos: galleries[String(product.id)]?.photos || localPhotos,
+          searchText: normalize(`${product.name} ${product.sourceName ?? ''} ${product.category} ${product.brand ?? ''} ${sku}`),
+        };
+      });
       productsById = new Map(products.map((product) => [product.id, product]));
       const categories = [...new Set(products.map((product) => product.category))];
       categories.sort((a, b) => a.localeCompare(b, 'es-MX'));
       category.append(...categories.map((label) => new Option(label, label)));
       categoryShortcuts.append(...categories.map(categoryShortcut));
       quantities = readCart();
+      const productsBySku = new Map(products.map((product) => [product.sku, product]));
+      const recommended = recommendedSkus.map((sku) => productsBySku.get(sku)).filter(Boolean);
+      recommendedGrid.replaceChildren(...recommended.map((product) => productCard(product)));
+      byId('recommended').hidden = !recommended.length;
+      if (recommended.length > 1) setupRecommendedCarousel();
+      occasionFilters.hidden = false;
       filters.hidden = false;
       renderCart();
       renderCatalog();

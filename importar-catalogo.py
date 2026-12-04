@@ -12,11 +12,14 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 
+from catalogo_presentaciones import apply_presentations, update_workbook
+
 
 BASE = 'https://sdvirgo.com/'
 ROOT = Path(__file__).resolve().parent
 CATALOG = 'productos/TODOS'
 CATALOG_FILE = ROOT / 'catalogo.txt'
+WORKBOOK_FILE = ROOT / 'catalogo-dulce-antojo.xlsx'
 PAGE_END = b'End of PAGINACION DE LOS PRODUCTOS'
 DETAIL_END = b'End of DESCRIPCION'
 CATEGORIES = {
@@ -117,6 +120,9 @@ def product_details(product):
     code = re.search(r'\bclaveProducto="([^"]+)"', html, re.I)
     brand = re.search(r'<strong>\s*Marca\s*:\s*</strong>\s*([^<]+)', html, re.I)
     details = {'sku': clean(code[1]) if code else None}
+    units = re.search(r'Unidades del producto:\s*</strong>\s*([^<]+)', html, re.I)
+    if units:
+        details['supplierUnits'] = clean(units[1])
     if brand:
         details['brand'] = clean(brand[1]).replace('\xa0', '').strip()
     for label, field in [('Paquete', 'packageContent'), ('Carton', 'cartonContent')]:
@@ -167,6 +173,7 @@ def write_local_catalog():
 
 
 def save_catalog(products):
+    apply_presentations(products)
     data = ',\n'.join(json.dumps(product, ensure_ascii=False, separators=(',', ':')) for product in products)
     write_text(CATALOG_FILE, f'[\n{data}\n]\n')
     write_local_catalog()
@@ -220,6 +227,7 @@ if __name__ == '__main__':
         mode = parser.add_mutually_exclusive_group()
         mode.add_argument('--solo-copia-local', action='store_true', help='Actualiza la vista local con el contenido actual de catalogo.txt.')
         mode.add_argument('--actualizar-detalles', action='store_true', help='Completa las fichas disponibles sin actualizar sus precios ni existencias.')
+        mode.add_argument('--actualizar-presentaciones', action='store_true', help='Normaliza los nombres y sincroniza las medidas del catálogo con el Excel.')
         options = parser.parse_args()
         CACHE = options.cache_dir
         if CACHE:
@@ -230,6 +238,10 @@ if __name__ == '__main__':
             products = json.loads(CATALOG_FILE.read_text(encoding='utf-8-sig'))
             enrich_catalog(products)
             save_catalog(products)
+        elif options.actualizar_presentaciones:
+            products = json.loads(CATALOG_FILE.read_text(encoding='utf-8-sig'))
+            save_catalog(products)
+            update_workbook(products, WORKBOOK_FILE)
         else:
             main()
     except (OSError, ValueError) as error:

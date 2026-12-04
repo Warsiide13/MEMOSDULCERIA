@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es-MX">
 <head>
   <meta charset="utf-8">
@@ -7,15 +7,19 @@
   <meta name="theme-color" content="#fff9ec">
   <title>Memo’s Dulcería</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="temporadas.css">
+  <script src="temporadas.js" defer></script>
   <script src="motion.js" defer></script>
+  <script src="fotos-productos.js" defer></script>
   <script src="tienda.js" defer></script>
 </head>
 <body id="inicio">
+  <div class="season-effects" id="season-effects" aria-hidden="true" hidden></div>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="wordmark" href="#inicio" aria-label="Memo’s Dulcería, inicio">
-        <span class="brand-logo"><img src="assets/memos-dulceria.jpg" width="1200" height="896" alt=""></span>
+        <span class="brand-logo"><img src="assets/memos-dulceria.jpg" width="1200" height="896" alt=""><span class="season-hat" aria-hidden="true"></span></span>
         <span>Memo’s<br>Dulcería</span>
       </a>
       <nav aria-label="Navegación principal">
@@ -29,28 +33,43 @@
   </header>
 
   <main id="contenido">
-    <section class="wrap hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="spark" aria-hidden="true"></span> Dulcería</p>
-        <h1 id="hero-title">La vida sabe<br class="wide-break"> <em>más dulce.</em></h1>
-        <p class="hero-intro">Gomitas, chocolates y dulces mexicanos para consentirte, compartir o armar la bolsita de tu próxima fiesta.</p>
-        <a class="button button-primary" href="#catalogo">Explorar los dulces</a>
-      </div>
-      <figure class="hero-art">
-        <img src="assets/bolsa-de-dulces.jpg" width="1024" height="1024" alt="Bolsa de rayas rosas rodeada de gomitas azucaradas y una paleta de espiral" fetchpriority="high">
-        <span class="spark hero-spark" aria-hidden="true"></span>
-        <span class="spark hero-spark hero-spark-small" aria-hidden="true"></span>
-      </figure>
-    </section>
+    <div class="hero-stage">
+      <section class="wrap hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="spark" aria-hidden="true"></span> <span id="season-label">Dulcería</span></p>
+          <h1 id="hero-title"><span id="season-title">La vida sabe</span><br class="wide-break"> <em id="season-accent">más dulce.</em></h1>
+          <p class="hero-intro" id="season-intro">Gomitas, chocolates y dulces mexicanos para consentirte, compartir o armar la bolsita de tu próxima fiesta.</p>
+          <a class="button button-primary" href="#catalogo">Explorar los dulces</a>
+        </div>
+        <figure class="hero-art">
+          <img src="assets/bolsa-de-dulces.jpg" width="1024" height="1024" alt="Bolsa de rayas rosas rodeada de gomitas azucaradas y una paleta de espiral" fetchpriority="high">
+          <span class="spark hero-spark" aria-hidden="true"></span>
+          <span class="spark hero-spark hero-spark-small" aria-hidden="true"></span>
+          <span class="season-emblem" aria-hidden="true"><span class="season-mark"></span></span>
+          <button class="button button-small season-effects-button" id="season-effects-button" type="button" hidden></button>
+        </figure>
+      </section>
+    </div>
 
     <div class="checker" aria-hidden="true"></div>
 
     <section class="catalog" id="catalogo" aria-labelledby="shop-title">
       <div class="wrap">
-        <div class="shop-heading">
+        <div class="shop-heading" data-reveal>
           <h2 id="shop-title" tabindex="-1">Catálogo de productos</h2>
         </div>
-        <nav class="category-shortcuts" id="category-shortcuts" aria-label="Categorías del catálogo">
+        <section class="recommended" id="recommended" aria-labelledby="recommended-title" data-reveal hidden>
+          <div class="recommended-heading">
+            <h3 id="recommended-title">Dulces recomendados</h3>
+            <div class="recommended-controls" id="recommended-controls" role="group" aria-label="Controles de dulces recomendados" hidden>
+              <button class="button button-small" id="recommended-play" type="button" aria-controls="recommended-grid">Pausar</button>
+              <button class="button button-small recommended-arrow" id="recommended-prev" type="button" aria-label="Ver dulce anterior" aria-controls="recommended-grid">←</button>
+              <button class="button button-small recommended-arrow" id="recommended-next" type="button" aria-label="Ver siguiente dulce" aria-controls="recommended-grid">→</button>
+            </div>
+          </div>
+          <ul class="product-grid" id="recommended-grid"></ul>
+        </section>
+        <nav class="category-shortcuts" id="category-shortcuts" aria-label="Categorías del catálogo" data-reveal>
           <a class="category" href="#productos" data-search="gomita">
             <img src="assets/gomitas.jpg" width="512" height="512" alt="" loading="lazy">
             <span>Gomitas</span>
@@ -58,6 +77,12 @@
         </nav>
 
         <div id="productos">
+          <div class="occasion-filters" id="occasion-filters" role="group" aria-label="Selecciones del catálogo" hidden>
+            <button class="button button-small" type="button" data-occasion="" aria-pressed="true">Todos</button>
+            <button class="button button-small" type="button" data-occasion="pinata" aria-pressed="false">Para piñatas</button>
+            <button class="button button-small" type="button" data-occasion="mesa" aria-pressed="false">Para mesa de dulces</button>
+            <button class="button button-small" type="button" data-occasion="caja" aria-pressed="false">Por caja</button>
+          </div>
           <form class="shop-filters" id="shop-filters" role="search" aria-label="Buscar en el catálogo" hidden>
             <label>Buscar productos
               <input id="product-search" type="search" placeholder="Nombre, marca o código" autocomplete="off">
@@ -97,9 +122,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
+    <div class="wrap footer-inner" data-reveal>
       <a class="wordmark" href="#inicio" aria-label="Memo’s Dulcería, regresar al inicio">
-        <span class="brand-logo"><img src="assets/memos-dulceria.jpg" width="1200" height="896" alt=""></span>
+        <span class="brand-logo"><img src="assets/memos-dulceria.jpg" width="1200" height="896" alt=""><span class="season-hat" aria-hidden="true"></span></span>
         <span>Memo’s<br>Dulcería</span>
       </a>
       <a class="back-link" href="#inicio">Volver al inicio</a>
@@ -137,7 +162,10 @@
       <button class="dialog-close" type="submit" aria-label="Cerrar detalle" autofocus>×</button>
     </form>
     <div class="product-dialog-content">
-      <div class="detail-photo" id="detail-photo"></div>
+      <div class="detail-media">
+        <div class="detail-photo" id="detail-photo"></div>
+        <div class="detail-gallery" id="detail-gallery" role="group" aria-label="Fotos del producto" hidden></div>
+      </div>
       <div class="detail-info">
         <p class="product-category" id="detail-category"></p>
         <h2 id="detail-title"></h2>
@@ -149,6 +177,26 @@
           <div id="detail-package" hidden>
             <dt>Contenido por paquete</dt>
             <dd id="detail-package-content"></dd>
+          </div>
+          <div id="detail-pieces" hidden>
+            <dt>Piezas por paquete</dt>
+            <dd id="detail-piece-count"></dd>
+          </div>
+          <div id="detail-net-weight" hidden>
+            <dt>Peso neto por paquete</dt>
+            <dd id="detail-weight-grams"></dd>
+          </div>
+          <div id="detail-piece-weight" hidden>
+            <dt>Peso por pieza</dt>
+            <dd id="detail-piece-grams"></dd>
+          </div>
+          <div id="detail-declared-weight" hidden>
+            <dt>Peso indicado sin desglose</dt>
+            <dd id="detail-declared-grams"></dd>
+          </div>
+          <div id="detail-volume" hidden>
+            <dt>Volumen por paquete</dt>
+            <dd id="detail-volume-ml"></dd>
           </div>
           <div id="detail-carton" hidden>
             <dt>Contenido por cartón</dt>
@@ -164,6 +212,19 @@
       </div>
     </div>
   </dialog>
+  <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-title">
+    <div class="photo-dialog-heading">
+      <h2 id="photo-title"></h2>
+      <button class="button button-small" id="photo-zoom" type="button" aria-controls="photo-viewport">Acercar 2×</button>
+      <form method="dialog">
+        <button class="dialog-close" type="submit" aria-label="Cerrar foto" autofocus>×</button>
+      </form>
+    </div>
+    <div class="photo-viewport" id="photo-viewport" role="region" aria-label="Vista de la foto" tabindex="0">
+      <img id="zoomed-photo" alt="">
+    </div>
+  </dialog>
   <div class="visually-hidden" role="status" id="cart-status"></div>
 </body>
 </html>
+
