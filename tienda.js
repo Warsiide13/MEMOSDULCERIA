@@ -2,9 +2,7 @@
   const byId = (id) => document.getElementById(id);
   const pageSize = 24;
   const storageKey = 'dulce-antojo-carrito';
-  const currency = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
   const number = new Intl.NumberFormat('es-MX');
-  const money = (cents) => currency.format(cents / 100);
   const normalize = (text) => text.toLowerCase().normalize('NFD').replace(/[\p{M}'’]/gu, '');
   const virgoPhotos = 'https://sdvirgo.com/img/productos/';
   const categoryPhotos = new Map([
@@ -25,7 +23,6 @@
   const categoryShortcuts = byId('category-shortcuts');
   const search = byId('product-search');
   const category = byId('product-category');
-  const sort = byId('product-sort');
   const status = byId('shop-status');
   const grid = byId('product-grid');
   const pagination = byId('shop-pages');
@@ -92,14 +89,12 @@
     detail.append(name);
 
     const purchase = element('div', 'product-purchase');
-    const price = element('p', 'product-price');
-    price.append(element('strong', '', money(product.cents)));
-    if (product.unit) price.append(element('span', '', product.unit));
+    if (product.unit) purchase.append(element('p', 'product-unit', product.unit));
     const add = element('button', 'button button-small add-product');
     add.type = 'button';
     add.dataset.product = product.id;
     labelAddButton(add, product);
-    purchase.append(price, add);
+    purchase.append(add);
     info.append(detail, purchase);
     card.append(imageFor(product), info);
     return card;
@@ -126,7 +121,6 @@
     byId('detail-photo').replaceChildren(imageFor(product));
     byId('detail-category').textContent = product.category;
     byId('detail-title').textContent = product.name;
-    byId('detail-price').textContent = `${money(product.cents)} MXN`;
     setDetailValue('detail-presentation', 'detail-unit', product.unit);
     setDetailValue('detail-package', 'detail-package-content', product.packageContent > 0 ? number.format(product.packageContent) : '');
     setDetailValue('detail-carton', 'detail-carton-content', product.cartonContent > 0 ? number.format(product.cartonContent) : '');
@@ -149,9 +143,7 @@
       (!category.value || product.category === category.value) &&
       words.every((word) => product.searchText.includes(word))
     ));
-    if (sort.value === 'price-asc') matches.sort((a, b) => a.cents - b.cents);
-    else if (sort.value === 'price-desc') matches.sort((a, b) => b.cents - a.cents);
-    else if (query) matches.sort((a, b) => Number(normalize(b.sku) === query) - Number(normalize(a.sku) === query));
+    if (query) matches.sort((a, b) => Number(normalize(b.sku) === query) - Number(normalize(a.sku) === query));
     const pageCount = Math.ceil(matches.length / pageSize);
     const start = (page - 1) * pageSize;
     const end = Math.min(start + pageSize, matches.length);
@@ -190,8 +182,7 @@
     const row = element('li', 'cart-row');
     const details = element('div', 'cart-detail');
     details.append(element('h3', '', product.name));
-    const unit = product.unit ? ` por ${product.unit.toLowerCase()}` : '';
-    details.append(element('p', '', `${money(product.cents)}${unit}`));
+    if (product.unit) details.append(element('p', '', product.unit));
 
     const actions = element('div', 'cart-actions');
     const stepper = element('div', 'quantity-stepper');
@@ -201,14 +192,8 @@
       cartButton('+', `Agregar una unidad de ${product.name}`, '1', id),
     );
     actions.append(stepper, cartButton('Quitar', `Quitar ${product.name} del carrito`, 'remove', id));
-    row.append(imageFor(product), details, actions, element('strong', 'cart-line-total', money(product.cents * quantity)));
+    row.append(imageFor(product), details, actions);
     return row;
-  }
-
-  function subtotal() {
-    let cents = 0;
-    for (const [id, quantity] of quantities) cents += productsById.get(id).cents * quantity;
-    return cents;
   }
 
   function renderCart() {
@@ -225,7 +210,6 @@
     cartItems.replaceChildren(...[...quantities].map(cartRow));
     byId('cart-empty').hidden = count > 0;
     byId('cart-summary').hidden = count === 0;
-    byId('cart-total').textContent = `${money(subtotal())} MXN`;
   }
 
   function changeCart(id, change) {
@@ -244,14 +228,12 @@
   }
 
   function whatsappOrderMessage(name, notes) {
-    const lines = ['Hola, quiero hacer un pedido en Dulce Antojo.', '', 'Pedido para recolección', `Nombre: ${name}`, ''];
+    const lines = ['Hola, quiero hacer un pedido en Memo’s Dulcería.', '', 'Pedido para recolección', `Nombre: ${name}`, ''];
     for (const [id, quantity] of quantities) {
       const product = productsById.get(id);
-      const unit = product.unit ? ` por ${product.unit.toLowerCase()}` : '';
-      lines.push(`- ${product.name}`);
-      lines.push(`  ${quantity} × ${money(product.cents)}${unit} = ${money(product.cents * quantity)} MXN`);
+      const unit = product.unit ? ` (${product.unit})` : '';
+      lines.push(`- ${quantity} × ${product.name}${unit}`);
     }
-    lines.push('', `*Total del pedido: ${money(subtotal())} MXN*`);
     if (notes) lines.push('', `Notas: ${notes}`);
     return lines.join('\n');
   }
@@ -295,7 +277,6 @@
   filters.addEventListener('submit', (event) => event.preventDefault());
   search.addEventListener('input', resetPage);
   category.addEventListener('change', resetPage);
-  sort.addEventListener('change', resetPage);
   previous.addEventListener('click', () => changePage(-1));
   next.addEventListener('click', () => changePage(1));
   grid.addEventListener('click', (event) => {
@@ -349,7 +330,6 @@
         ...product,
         id: String(product.id),
         sku: String(product.sku ?? ''),
-        cents: Math.round(product.price * 100),
         searchText: normalize(`${product.name} ${product.category} ${product.brand ?? ''} ${product.sku ?? ''}`),
       }));
       productsById = new Map(products.map((product) => [product.id, product]));
